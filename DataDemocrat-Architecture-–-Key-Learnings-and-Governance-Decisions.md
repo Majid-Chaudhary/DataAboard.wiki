@@ -48,6 +48,13 @@ DataDemocrat (DD) is an open-source data mesh governance layer for on-premise en
 * Frontend will be used for browsing catalog, submitting access requests, and steward approvals.
 * FastAPI will expose secure endpoints and enforce business logic.
 
+**9. Metadata Discovery Strategy**
+
+* Instead of maintaining a local copy of full metadata, DD will perform **on-demand metadata resolution** via REST APIs when users browse the discovery UI.
+* Supported metadata sources include OpenMetadata, Apache Atlas, Informatica EDC, Amundsen, and future connectors (e.g., DataHub).
+* If a customer has no metadata system, DD will fall back to lightweight crawling or manual table registration.
+* This approach reduces storage footprint, avoids sync issues, and minimizes deployment burden.
+
 **Next Steps**
 
 * Define PostgreSQL schemas for `catalog_tables`, `access_requests`, `access_grants`, `table_ownership`.
